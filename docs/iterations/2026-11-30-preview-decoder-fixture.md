@@ -1,6 +1,6 @@
 # Iteration — Preview Decoder Fixture Reliability
 
-Status: planned  
+Status: In Progress — implementation submitted; CI pending  
 Date: 2026-11-30  
 Selected Story: LAPUTA-001-K (Ready at selection)  
 Issue: #43  
@@ -23,4 +23,4 @@ Other non-terminal D/F iterations remain unchanged. No production behavior, depe
 
 ## Evidence
 
-UNRUN at planning. Result: partial until verified.
+Plan committed at `b249018585f4005199713453c33e4e7b5d19a3d7`. Versioned executable fixtures (Git mode 100755), per-test temp input/log paths and four worker threads × eight repeats × two scenarios (64 decoder invocations) added. No production code changes or retry. Named tests and baseline CI **UNRUN** at submission. Result: partial until verified.

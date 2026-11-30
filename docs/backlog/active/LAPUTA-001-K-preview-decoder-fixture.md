@@ -2,7 +2,7 @@
 
 Parent: LAPUTA-001  
 Type: Technical defect follow-up  
-Status: Ready  
+Status: In Progress — implementation submitted; CI pending  
 Issue: [#43](https://github.com/wjhuang88/Laputa/issues/43)  
 Dependencies: existing preview decoder contract; archived Story I / #40 records the unrelated observed CI failure.  
 Owner: this Story and its iteration.  

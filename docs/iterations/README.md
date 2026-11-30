@@ -6,7 +6,7 @@ Use `docs/sop/START-ITERATION.md` to create a new iteration record and `docs/sop
 
 Current/latest records:
 
-- `2026-11-30-preview-decoder-fixture.md` — LAPUTA-001-K / #43 planned; remove runtime executable fixture writes, verify parallel test scenarios.
+- `2026-11-30-preview-decoder-fixture.md` — LAPUTA-001-K / #43 implementation submitted; fixed executable fixtures and parallel tests awaiting CI.
 
 - `2026-11-21-generation-state-portability.md` — LAPUTA-001-J / #44 macOS/Windows generation-store suite 9/9 on each OS, PR #46 merged as `a96e971`; post-merge main CI #46026645868/#46026645696 required before closeout is effective.
 
