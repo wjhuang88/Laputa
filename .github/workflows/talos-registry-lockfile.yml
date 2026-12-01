@@ -1,0 +1,76 @@
+name: One-time Talos crates.io lockfile generation
+
+# This workflow exists only on the migration feature branch and MUST be
+# deleted after the generated Cargo.lock is committed. Do not merge it.
+on:
+  push:
+    branches:
+      - chore/laputa-talos-runtime-crates-0112
+    paths:
+      - Cargo.toml
+      - .github/workflows/talos-registry-lockfile.yml
+
+permissions:
+  contents: write
+
+jobs:
+  generate-registry-lockfile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Install pinned Rust/Cargo
+        shell: bash
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup default 1.95.0
+
+      - name: Resolve published Talos v0.11.2 strictly from crates.io
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo info talos-runtime@0.11.2
+          cargo metadata --format-version 1 > /tmp/laputa-talos-metadata.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          meta = json.loads(Path("/tmp/laputa-talos-metadata.json").read_text())
+          target = [p for p in meta["packages"] if p["name"] == "talos-runtime"]
+          assert len(target) == 1, f"expected one talos-runtime package, got {len(target)}"
+          pkg = target[0]
+          assert pkg["version"] == "0.11.2", pkg
+          assert pkg["source"] == "registry+https://github.com/rust-lang/crates.io-index", pkg["source"]
+          packages = [p for p in meta["packages"] if p["name"].startswith("talos-")]
+          assert packages, "Talos dependency graph is empty"
+          for p in packages:
+              if p["source"] is not None:
+                  assert p["source"].startswith("registry+"), (p["name"], p["source"])
+          print("verified registry-only Talos SDK", pkg["name"], pkg["version"])
+          print("Talos crates in graph:", [(p["name"], p["version"]) for p in packages])
+          PY
+          test -s Cargo.lock
+          if git diff --quiet -- Cargo.lock; then
+            echo "ERROR: Cargo.lock did not change after switching away from a Git source" >&2
+            exit 1
+          fi
+          git diff --stat -- Cargo.lock
+          # Explicitly refuse a lingering Talos Git package in Cargo.lock.
+          if grep -Fq 'git+https://github.com/wjhuang88/talos' Cargo.lock; then
+            echo "ERROR: Cargo.lock still includes a Talos git source" >&2
+            exit 1
+          fi
+
+      - name: Commit Cargo-generated lockfile to this feature branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Cargo.lock
+          git commit -m "chore(deps): lock crates.io Talos SDK 0.11.2 (#LAPUTA-001-F) [model:GPT-6]"
+          git push origin HEAD:"$GITHUB_REF_NAME"
