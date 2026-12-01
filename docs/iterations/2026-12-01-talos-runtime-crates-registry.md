@@ -1,6 +1,6 @@
 # Iteration — Talos runtime registry dependency migration (v0.11.2)
 
-Status: In progress — registry availability, Cargo.lock and CI validation pending
+Status: In progress — crates.io v0.11.2 verified, Cargo.lock generated and committed, exact-head Ubuntu CI pending; macOS/Windows portability passed
 Date: 2026-12-01
 Selected: LAPUTA-001-F / Issue #7 — dependency maintenance slice shared with completed Story C.
 Published baseline: `main` `d83e323a4d3e825b79c30b579e3eb526e96760fb`.
@@ -34,4 +34,10 @@ The standard CI is a technical verification of SDK compilation and deterministic
 
 ## Disposition
 
-Pending. Record exact publication confirmation, Cargo.lock delta, CI run IDs, review result and merge commit only after observed evidence.
+**Partial validation checkpoint, 2026-12-01:**
+
+- Crates.io v0.11.2 availability **confirmed by actual Cargo commands**, not inferred from GitHub release: branch-scoped [GitHub Actions #46652528272](https://github.com/wjhuang88/Laputa/actions/runs/46652528272) successfully ran `cargo info talos-runtime@0.11.2`, `cargo metadata` with the exact registry source assertion, and committed the generated `Cargo.lock`.
+- The new lockfile has ten `talos-*` packages at v0.11.2, each with `registry+https://github.com/rust-lang/crates.io-index` source and checksum. No Talos Git source remains. Cargo also resolved compatible SQLite transitive package versions; do not hand-edit their checksums.
+- The one-time lockfile workflow was **deleted on the feature branch** before final PR merge, leaving only the production manifest, Cargo.lock and governing docs in the proposed diff.
+- macOS and Windows Generation State Portability jobs [#46652887010](https://github.com/wjhuang88/Laputa/actions/runs/46652887010) **SUCCESS** on the initial exact lockfile integration.
+- Remaining: final-head Ubuntu Push/PR CI with `--locked` workspace tests, PR review, squash merge, and post-merge main CI. Until these actually pass, status stays **In progress**. Human Story D/F gates remain unchanged.
