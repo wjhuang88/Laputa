@@ -8,6 +8,8 @@ Current/latest records:
 
 - `2026-12-01-talos-runtime-crates-registry.md` — LAPUTA-001-F Talos runtime SDK source migration from Git-pinned v0.10.1 to exact crates.io v0.11.2; registry-resolved Cargo.lock verified, full Ubuntu Push/PR CI pending, macOS/Windows generation-state portability succeeded; no human D/F gate changed.
 
+- `2026-11-30-preview-decoder-fixture.md` — LAPUTA-001-K / #43 pre-sync fixture and parallel tests passed; latest synchronized CI and closeout pending.
+
 - `2026-11-21-generation-state-portability.md` — LAPUTA-001-J / #44 macOS/Windows generation-store suite 9/9 on each OS, PR #46 merged as `a96e971`; post-merge main CI #46026645868/#46026645696 required before closeout is effective.
 
 - `2026-11-21-scene-inpoint-thumbnails.md` — Story D / #5 source in-point video thumbnails merged in PR #47, exact-head CI success, post-merge CI tracked separately; human MA-D-VIS-01 remains FAIL and MA-D-01 PENDING.

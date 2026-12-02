@@ -1,6 +1,6 @@
 #![cfg(unix)]
 
-use std::{fs, os::unix::fs::PermissionsExt};
+use std::{fs, path::PathBuf, thread};
 
 use anyhow::Result;
 use laputa_render::{FfmpegPreviewDecoder, PreviewDecodeRequest};
@@ -12,12 +12,7 @@ fn decoder_reads_raw_frames_and_uses_requested_seek_window() -> Result<()> {
     let input = temp.path().join("preview.mp4");
     fs::write(&input, b"proxy")?;
     let log = temp.path().join("ffmpeg.log");
-    let ffmpeg = temp.path().join("fake-ffmpeg");
-    let script = format!(
-        "#!/bin/sh\nprintf '%s\\n' \"$*\" > {}\nprintf '\\001\\002\\003\\004\\005\\006\\007\\010\\011\\012\\013\\014\\015\\016\\017\\020'\n",
-        shell_quote(&log)
-    );
-    write_executable(&ffmpeg, &script)?;
+    let ffmpeg = fixture("fake-ffmpeg.sh");
 
     let mut session = FfmpegPreviewDecoder::new(&ffmpeg).open(PreviewDecodeRequest {
         input_path: input,
@@ -50,11 +45,7 @@ fn decoder_surfaces_ffmpeg_failure_after_stdout_closes() -> Result<()> {
     let temp = tempdir()?;
     let input = temp.path().join("preview.mp4");
     fs::write(&input, b"proxy")?;
-    let ffmpeg = temp.path().join("fake-ffmpeg-failure");
-    write_executable(
-        &ffmpeg,
-        "#!/bin/sh\necho 'fixture decode failure' >&2\nexit 7\n",
-    )?;
+    let ffmpeg = fixture("fake-ffmpeg-failure.sh");
 
     let mut session = FfmpegPreviewDecoder::new(&ffmpeg).open(PreviewDecodeRequest {
         input_path: input,
@@ -72,14 +63,29 @@ fn decoder_surfaces_ffmpeg_failure_after_stdout_closes() -> Result<()> {
     Ok(())
 }
 
-fn write_executable(path: &std::path::Path, contents: &str) -> Result<()> {
-    fs::write(path, contents)?;
-    let mut permissions = fs::metadata(path)?.permissions();
-    permissions.set_mode(0o755);
-    fs::set_permissions(path, permissions)?;
+#[test]
+fn decoder_fixtures_are_reliable_under_parallel_execution() -> Result<()> {
+    let workers: Vec<_> = (0..4)
+        .map(|_| {
+            thread::spawn(|| -> Result<()> {
+                for _ in 0..8 {
+                    decoder_reads_raw_frames_and_uses_requested_seek_window()?;
+                    decoder_surfaces_ffmpeg_failure_after_stdout_closes()?;
+                }
+                Ok(())
+            })
+        })
+        .collect();
+
+    for worker in workers {
+        worker.join().expect("decoder fixture worker panicked")?;
+    }
     Ok(())
 }
 
-fn shell_quote(path: &std::path::Path) -> String {
-    format!("'{}'", path.to_string_lossy().replace('\'', "'\\''"))
+fn fixture(name: &str) -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("tests")
+        .join("fixtures")
+        .join(name)
 }
