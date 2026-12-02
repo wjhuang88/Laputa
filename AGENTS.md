@@ -59,7 +59,7 @@ Laputa is a consumer desktop application that uses Talos as its embedded Agent L
 
 ## Current Known Traps
 
-- Talos source is pinned intentionally. Do not silently move to Talos `main`; update the pin through an explicit dependency change and re-run integration validation.
+- Talos SDK source is the exact published crates.io `talos-runtime` version pinned in workspace `Cargo.toml`, with a Cargo-generated registry `Cargo.lock`. Never silently switch to a Talos Git branch/rev or use floating versions; every published-version upgrade requires an explicit dependency change and full integration validation.
 - A submitted external generation job is not a generated artifact. Persist job state and verify the completed artifact before modifying timeline state.
 - Do not equate `animate_photo` with image-to-video. The Tool may choose deterministic motion, generated video, or no motion based on context and constraints.
 - Do not expose provider/model selection to normal users as a workaround for routing quality. Fix routing/fallback logic below the consumer interaction layer.
