@@ -6,7 +6,7 @@ Use `docs/sop/START-ITERATION.md` to create a new iteration record and `docs/sop
 
 Current/latest records:
 
-- `2026-12-01-talos-runtime-crates-registry.md` — LAPUTA-001-F Talos runtime SDK source migration from Git-pinned v0.10.1 to exact crates.io v0.11.2; registry-resolved Cargo.lock verified, full Ubuntu Push/PR CI pending, macOS/Windows generation-state portability succeeded; no human D/F gate changed.
+- `2026-12-01-talos-runtime-crates-registry.md` — LAPUTA-001-F Talos runtime SDK source migration from Git-pinned v0.10.1 to exact crates.io v0.11.2; complete for dependency maintenance only; PR #51 merged at `74b54eda`, exact-head CI and independent main CI #46656200602/#46656200615 succeeded; no human D/F gate changed.
 
 - `2026-11-30-preview-decoder-fixture.md` — LAPUTA-001-K / #43 synchronized fixture and parallel tests passed, PR #50 merged as `17f2d3d8`; main CI #46856719935 required before closeout is effective.
 
