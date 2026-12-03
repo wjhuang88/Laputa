@@ -34,6 +34,10 @@ The human gate for Story D (#5, MA-D-01) remains Open; no automated CI test conv
 
 The [F3b1 iteration](../../iterations/2026-11-14-f3b1-scene-drag-reorder.md) is a bounded implementation slice: native GPUI drag payload carries stable Scene IDs; dropping onto a Scene inserts before it, and a trailing drop target moves to the end. It reuses the F1 canonical validated persistence and F3a preview invalidation path, with deterministic reorder/rollback tests. **Status: code proposed on a feature branch; CI/review and manual real-desktop drag confirmation pending.** The click-to-select and direct-edit buttons remain available. This is not acceptance of full F3b/F4; Issue #7 stays Open, and MA-F-02 remains unaccepted without human verification.
 
+## Dependency maintenance — 2026-12-03
+
+Talos SDK registry migration [PR #51](https://github.com/wjhuang88/Laputa/pull/51) is technically complete: exact `talos-runtime = "=0.11.2"`, Cargo-generated registry lockfile, and exact-merge main CI [#46656200602](https://github.com/wjhuang88/Laputa/actions/runs/46656200602) and [#46656200615](https://github.com/wjhuang88/Laputa/actions/runs/46656200615) both SUCCESS. See the [migration iteration](../../iterations/2026-12-01-talos-runtime-crates-registry.md). This maintenance checkpoint does not alter Story F acceptance or Story D human gates.
+
 ## Scope
 
 - Deterministic selection-scope resolution.
