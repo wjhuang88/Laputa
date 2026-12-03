@@ -8,7 +8,7 @@ Current/latest records:
 
 - `2026-12-01-talos-runtime-crates-registry.md` — LAPUTA-001-F Talos runtime SDK source migration from Git-pinned v0.10.1 to exact crates.io v0.11.2; registry-resolved Cargo.lock verified, full Ubuntu Push/PR CI pending, macOS/Windows generation-state portability succeeded; no human D/F gate changed.
 
-- `2026-11-30-preview-decoder-fixture.md` — LAPUTA-001-K / #43 pre-sync fixture and parallel tests passed; latest synchronized CI and closeout pending.
+- `2026-11-30-preview-decoder-fixture.md` — LAPUTA-001-K / #43 synchronized fixture and parallel tests passed, PR #50 merged as `17f2d3d8`; main CI #46856719935 required before closeout is effective.
 
 - `2026-11-21-generation-state-portability.md` — LAPUTA-001-J / #44 macOS/Windows generation-store suite 9/9 on each OS, PR #46 merged as `a96e971`; post-merge main CI #46026645868/#46026645696 required before closeout is effective.
 
