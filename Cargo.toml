@@ -31,7 +31,7 @@ sha2 = "0.10"
 tempfile = "3"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs"] }
 uuid = { version = "1", features = ["v4", "serde"] }
-talos-runtime = { git = "https://github.com/wjhuang88/talos.git", rev = "0ef5a532930642d730bcc6d974f2a79605efaaee" }
+talos-runtime = "=0.11.2"
 
 [workspace.lints.clippy]
 unwrap_used = "warn"

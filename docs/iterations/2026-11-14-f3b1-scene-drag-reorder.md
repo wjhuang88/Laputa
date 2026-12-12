@@ -1,6 +1,6 @@
 # Iteration — F3b1 Native Scene Strip Drag Reorder
 
-Status: partial — implementation merged with exact-head CI; real-desktop pointer acceptance UNRUN  
+Status: partial — implementation merged with exact-head and post-merge CI; real-desktop pointer acceptance UNRUN  
 Date: 2026-11-14  
 Selected: `LAPUTA-001-F` / Issue #7, **bounded F3b1 drag-only**  
 Published baseline: `main` `37b105c5c5eeb182df6d358180608b484301f66c` (F3a code PR #34, checkpoint PR #35 already merged)
@@ -38,4 +38,4 @@ Story D's canonical Film Workspace/Selection product code and F1/F2/F3a are merg
 
 ## Disposition
 
-**Partial (2026-11-15).** F3b1 was merged via [PR #36](https://github.com/wjhuang88/Laputa/pull/36) to `main` commit `310efecb87cdac70312907da5d99ffd55bff6344`, after exact-head push CI [43555989104](https://github.com/wjhuang88/Laputa/actions/runs/43555989104) and PR CI [43555991244](https://github.com/wjhuang88/Laputa/actions/runs/43555991244) succeeded. Independent post-merge main CI [43732451595](https://github.com/wjhuang88/Laputa/actions/runs/43732451595) **succeeded** on merge commit `310efecb87cdac70312907da5d99ffd55bff6344`. Native GPUI drag wiring and deterministic tests are merged, but real-desktop pointer behavior has not been human-confirmed; F3b natural-language submit and richer trimming, F4 generated variants, Story D MA-D-01 and Story F MA-F-01…04 remain pending. No human PASS is claimed.
+**Partial.** F3b1 merged via [PR #36](https://github.com/wjhuang88/Laputa/pull/36) at `310efecb87cdac70312907da5d99ffd55bff6344`. Independently verified exact-head [push CI #43555989104](https://github.com/wjhuang88/Laputa/actions/runs/43555989104), [PR CI #43555991244](https://github.com/wjhuang88/Laputa/actions/runs/43555991244), and [post-merge main CI #43732451595](https://github.com/wjhuang88/Laputa/actions/runs/43732451595) all SUCCESS. Real-desktop pointer acceptance remains UNRUN. F3b language submit and fine trim, F4, MA-F-01…04 remain pending; MA-D-VIS-01 FAIL and MA-D-01 pending are unchanged. No human PASS claimed.

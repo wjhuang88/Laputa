@@ -67,3 +67,7 @@ Story E is Complete: PR #28 passed exact-head push/PR CI and the post-merge main
 ## Live external evidence residual
 
 The Runway live smoke is intentionally `#[ignore]` and reads credentials only from `RUNWAYML_API_SECRET`. No credential is committed or persisted. If no credential is available during Story closure, no live success is claimed; deterministic adapter, composition, materialization and publication evidence remains the acceptance basis allowed by this Story.
+
+## Post-closure corrective follow-up (2026-11-19)
+
+Issue [#40](https://github.com/wjhuang88/Laputa/issues/40), reported after Story E closure, identifies a lost-update risk in generation state persistence under concurrent operations. The corrective work was implemented in [PR #42](https://github.com/wjhuang88/Laputa/pull/42) and is tracked separately as [LAPUTA-001-I](LAPUTA-001-I-generation-state-concurrency.md), accepted for the Ubuntu-validated core lost-update defect after exact-head and code-merge CI. macOS/Windows portability is explicitly unverified and tracked by [#44](https://github.com/wjhuang88/Laputa/issues/44). This does not reopen #6 or rewrite Story E's historical 2026-11-04 acceptance.
