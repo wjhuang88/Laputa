@@ -1,6 +1,6 @@
 # Iteration — F3b2 Bounded Fine Trim Controls
 
-Status: planned — implementation and exact-head CI pending  
+Status: in progress — original draft integrated with latest main; fresh exact-head CI pending  
 Date: 2026-11-15  
 Selected: `LAPUTA-001-F` / Issue #7, **bounded F3b2 trim-only**  
 Published baseline: `main` `310efecb87cdac70312907da5d99ffd55bff6344` (F3b1 drag implementation merged by PR #36, independent main CI #43732451595 under verification)
@@ -37,4 +37,4 @@ Use the canonical non-private two-scene fixture from `docs/acceptance/MANUAL-ACC
 
 ## Disposition
 
-**Planned.** Close this record only with actual evidence; Story F / Issue #7 stays Open. F3b natural-language submit, possible draggable trim handles, F4 variants and MA-F-01…04 remain separate.
+**Partial implementation checkpoint (2026-12-13).** Original draft PR #38 failed [CI #43733506385](https://github.com/wjhuang88/Laputa/actions/runs/43733506385) at rustfmt; FFmpeg preview fixture passed but later checks did not run. Integrated the original four-file scope onto main `792bf78b90660bf97363a630eaf5ebcecc595783` without rewriting branch history, preserving the V1 workspace and source-in-point thumbnail projection. The trim controls display the actual persisted source boundary/duration to millisecond precision; the existing render path schedules thumbnails using the current canonical cut key. The 500ms step remains a bounded interaction, not final trim-handle acceptance. Fresh CI and independent review remain required. Close this record only with actual evidence; Story F / Issue #7 stays Open. F3b natural-language submit, possible draggable trim handles, F4 variants and MA-F-01…04 remain separate.

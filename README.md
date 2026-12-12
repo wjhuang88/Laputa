@@ -10,7 +10,7 @@ Laputa uses [Talos](https://github.com/wjhuang88/talos) as its embedded Agent Lo
 
 ## Current status
 
-Stories **A/B/C/E are Complete/Closed**, including Story A's real-desktop import/reopen smoke (user-confirmed on 2026-10-20) and Story E's deterministic Tool-to-materialization path. Story **D / Issue #5** has a real canonical GPUI Film Workspace with preview, Scene Strip and Selection merged and automated tests passing; its **only remaining closure gate** is real-desktop **human interaction acceptance (MA-D-01)**. Story **F / Issue #7** is In Progress: F1 canonical revision and F2 Talos Tools are merged, and F3a adds selected-scene editing controls to the product. F3b drag and natural-language input, F4 variant retry and real user acceptance remain pending; G/H are proposed.
+Stories **A/B/C/E are Complete/Closed**, including Story A's real-desktop import/reopen smoke (user-confirmed on 2026-10-20) and Story E's deterministic Tool-to-materialization path. Story **D / Issue #5** has a real canonical GPUI Film Workspace with preview, Scene Strip and Selection merged and automated tests passing; **visual acceptance failed on 2026-11-16 (MA-D-VIS-01), requiring rework**, and real-desktop **interaction acceptance (MA-D-01)** remains pending. See the [rework plan](docs/iterations/2026-11-16-workspace-visual-rework.md). Story **F / Issue #7** is In Progress: F1 canonical revision and F2 Talos Tools are merged, and F3a adds selected-scene editing controls to the product. F3b drag and natural-language input, F4 variant retry and real user acceptance remain pending; G/H are proposed.
 
 See the **[manual acceptance ledger](docs/acceptance/MANUAL-ACCEPTANCE.md)** for the pending real-desktop walkthrough, future Story F/H checks, completed Story A evidence, and optional credential-gated Gemini/Talos/Runway live API smokes. Do not treat automated Xvfb smoke as human acceptance.
 
@@ -39,6 +39,10 @@ The first Asset Browser intentionally shows media kind, filename, and available 
 Asset understanding, Talos First Cut, generative-media foundations, and the canonical playable Preview/Scene Strip are implemented. Story F1/F2 support constrained selection-scoped edits. F3a provides immediate buttons for a selected Scene Strip item: move earlier/later, shorten by 20%, delete and retain/unretain. Each successful edit persists the canonical FilmState and rerenders the preview without touching original media. **Actual drag-and-drop, adjustable trim handles and a submittable natural-language field remain F3b**, with generated “Try another” in F4; Critic/repair (G) and final export (H) are later Stories. Story D's real-desktop acceptance remains open.
 
 To try the F3a actions, open a project with a persisted first cut containing at least two scenes, select a bottom Scene Strip card and use the right-hand contextual actions. Buttons are not a substitute for the future drag interaction. Manual validation remains governed by the [acceptance ledger](docs/acceptance/MANUAL-ACCEPTANCE.md).
+
+### Film Workspace visual rework V1 (technical code merged)
+
+Story D PR #39 merged the V1 workspace with project-local image/video thumbnails, a two-column Moments browser and larger Scene Strip cards. PR #47 merged cut-specific video thumbnails at each validated source in-point for scene cards and the contextual rail. It uses FFmpeg to generate rebuildable derived PNG caches without changing imported originals; unavailable thumbnails fall back to a media-type placeholder and can be retried. The six-scene synthetic fixture and Xvfb screenshot are **technical regression evidence only**. The current real-desktop visual gate [MA-D-VIS-01](docs/acceptance/MANUAL-ACCEPTANCE.md) remains **FAIL** until a representative photographic-media comparison is explicitly accepted.
 
 ## Product principles
 

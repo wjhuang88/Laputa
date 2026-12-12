@@ -749,10 +749,8 @@ mod tests {
                 end_ms: 6_500,
             }
         );
-        let reopened = DesktopState::from_project(
-            &root,
-            state.project().context("project missing")?.clone(),
-        );
+        let reopened =
+            DesktopState::from_project(&root, state.project().context("project missing")?.clone());
         assert_eq!(
             reopened
                 .workspace()
