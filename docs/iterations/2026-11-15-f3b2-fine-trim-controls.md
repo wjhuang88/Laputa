@@ -1,9 +1,9 @@
 # Iteration — F3b2 Bounded Fine Trim Controls
 
-Status: in progress — original draft integrated with latest main; fresh exact-head CI pending  
+Status: in progress — code validation passed; documentation/main integration, final review and human gates pending  
 Date: 2026-11-15  
 Selected: `LAPUTA-001-F` / Issue #7, **bounded F3b2 trim-only**  
-Published baseline: `main` `310efecb87cdac70312907da5d99ffd55bff6344` (F3b1 drag implementation merged by PR #36, independent main CI #43732451595 under verification)
+Published baseline: `main` `310efecb87cdac70312907da5d99ffd55bff6344` (F3b1 drag implementation merged by PR #36, independent main CI #43732451595 SUCCESS)
 
 ## Goal
 
@@ -38,3 +38,8 @@ Use the canonical non-private two-scene fixture from `docs/acceptance/MANUAL-ACC
 ## Disposition
 
 **Partial implementation checkpoint (2026-12-13).** Original draft PR #38 failed [CI #43733506385](https://github.com/wjhuang88/Laputa/actions/runs/43733506385) at rustfmt; FFmpeg preview fixture passed but later checks did not run. Integrated the original four-file scope onto main `792bf78b90660bf97363a630eaf5ebcecc595783` without rewriting branch history, preserving the V1 workspace and source-in-point thumbnail projection. The trim controls display the actual persisted source boundary/duration to millisecond precision; the existing render path schedules thumbnails using the current canonical cut key. The 500ms step remains a bounded interaction, not final trim-handle acceptance. Fresh CI and independent review remain required. Close this record only with actual evidence; Story F / Issue #7 stays Open. F3b natural-language submit, possible draggable trim handles, F4 variants and MA-F-01…04 remain separate.
+
+
+### 2026-12-14 evidence and documentation integration
+
+Code head `304513f00cb2d1e7734c3a97582ad1d901c4f1ee` passed push [48996549495](https://github.com/wjhuang88/Laputa/actions/runs/48996549495), PR [48996555578](https://github.com/wjhuang88/Laputa/actions/runs/48996555578), macOS/Windows generation-state portability [48996549519](https://github.com/wjhuang88/Laputa/actions/runs/48996549519) (both jobs), and synthetic six-scene product visual regression [48996555574](https://github.com/wjhuang88/Laputa/actions/runs/48996555574). Both CI validation jobs passed FFmpeg fixture and workspace validation. The visual run exercised the product window, not a human trim gesture. Main `beef2b13ca03ca8eebc09aee951e27f417bc487f` contains F3b1 documentation-only checkpoint PR #37; this integration preserves its changes while adding bilingual usage and Story/Epic/index progress. Production blobs are unchanged from the tested code head. Fresh integration-head CI, independent technical review and post-merge validation remain required. Real desktop preflight UNRUN; MA-D-VIS-01 FAIL and MA-D-01 pending unchanged. No Story acceptance or closure claimed.

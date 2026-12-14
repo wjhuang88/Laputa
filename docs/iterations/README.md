@@ -18,9 +18,11 @@ Current/latest records:
 
 - `2026-11-16-workspace-visual-rework.md` — PR #39 V1 layout and asset thumbnails merged and post-merge CI success; PR #47 cut-inpoint follow-up merged. Real macOS photographic fidelity MA-D-VIS-01 FAIL and MA-D-01 PENDING remain the open gates.
 
-- `2026-11-14-f3b1-scene-drag-reorder.md` — native GPUI Scene Strip drag/release reorder slice in implementation; pointer acceptance, exact-head CI, F3b language/trim and F4 remain pending.
+- `2026-11-15-f3b2-fine-trim-controls.md` — bounded 500ms selected-scene fine trim code checkpoint in PR #38; technical evidence recorded, final review/merge and human trim preflight remain separate; F3b language/trim handles and F4 pending.
 
-- `2026-11-14-f3a-direct-scene-editing.md` — F3a product GUI direct edit buttons, save/reopen and preview refresh merged by PR #34 (human preflight UNRUN); F3b drag/language input and MA-F-01…04 remain pending.
+- `2026-11-14-f3b1-scene-drag-reorder.md` — native GPUI Scene Strip drag/release reorder merged in PR #36 with exact-head and post-merge CI success; human pointer preflight UNRUN, F3b language/trim and F4 pending.
+
+- `2026-11-14-f3a-direct-scene-editing.md` — F3a product GUI direct edit buttons, save/reopen and preview refresh merged by PR #34 (human preflight UNRUN); F3b1 drag merged separately in PR #36; fine trim, language input and MA-F-01…04 remain pending.
 
 - `2026-11-07-talos-selection-revision.md` — F2 Talos timeline.get/timeline.edit technical checkpoint merged by PR #32; Story F still in progress pending F3/F4 and manual acceptance, MA-D-01 pending.
 
