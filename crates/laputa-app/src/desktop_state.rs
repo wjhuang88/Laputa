@@ -304,6 +304,20 @@ impl DesktopState {
                     .iter()
                     .find(|scene| scene.id == scene_id)
                     .context("scene is missing from the film")?;
+                if matches!(&scene.source, SceneSource::Video { .. })
+                    && boundary == TrimBoundary::End
+                    && delta_ms > 0
+                {
+                    let asset = project
+                        .assets
+                        .iter()
+                        .find(|asset| asset.id == scene.asset_id)
+                        .context("scene asset is missing")?;
+                    ensure!(
+                        asset.technical.duration_ms.is_some(),
+                        "cannot extend video end when source duration is unknown"
+                    );
+                }
                 RevisionAction::Trim {
                     scene_id,
                     source: adjusted_trim_source(&scene.source, boundary, delta_ms)?,
@@ -479,6 +493,20 @@ mod tests {
 
     struct FixtureProbe;
 
+    struct UnknownDurationProbe;
+
+    impl MediaProbe for UnknownDurationProbe {
+        fn probe(
+            &self,
+            source: &std::path::Path,
+            kind: MediaKind,
+        ) -> Result<AssetTechnicalMetadata> {
+            let mut metadata = FixtureProbe.probe(source, kind)?;
+            metadata.duration_ms = None;
+            Ok(metadata)
+        }
+    }
+
     impl MediaProbe for FixtureProbe {
         fn probe(
             &self,
@@ -503,6 +531,12 @@ mod tests {
     }
 
     fn scene_edit_fixture() -> Result<(tempfile::TempDir, DesktopState)> {
+        scene_edit_fixture_with_probe(&FixtureProbe)
+    }
+
+    fn scene_edit_fixture_with_probe(
+        probe: &impl MediaProbe,
+    ) -> Result<(tempfile::TempDir, DesktopState)> {
         let temp = tempdir()?;
         let photo = temp.path().join("scene-a.jpg");
         let video = temp.path().join("scene-b.mp4");
@@ -511,7 +545,7 @@ mod tests {
         let root = temp.path().join("story");
         let store = ProjectStore::at(&root);
         store.create("Film")?;
-        let report = store.import_media(&[photo, video], &FixtureProbe)?;
+        let report = store.import_media(&[photo, video], probe)?;
         let project = report.project;
         let film = FilmState::from_draft(
             "Simple film",
@@ -760,6 +794,56 @@ mod tests {
         );
         assert_eq!(fs::read(temp.path().join("scene-a.jpg"))?, source_a);
         assert_eq!(fs::read(temp.path().join("scene-b.mp4"))?, source_b);
+        Ok(())
+    }
+
+    #[test]
+    fn fine_trim_unknown_video_duration_rejects_end_extension() -> Result<()> {
+        let (temp, mut state) = scene_edit_fixture_with_probe(&UnknownDurationProbe)?;
+        let scene_id = state
+            .workspace()
+            .context("workspace missing")?
+            .scene_strip()[1]
+            .scene_id;
+        let store = FilmStore::at(temp.path().join("story"));
+        let before = fs::read(store.path())?;
+        let film = state
+            .workspace()
+            .context("workspace missing")?
+            .film()
+            .clone();
+        let error = state
+            .apply_direct_scene_edit(DirectSceneEdit::AdjustTrim {
+                scene_id,
+                boundary: TrimBoundary::End,
+                delta_ms: 500,
+            })
+            .expect_err("unknown duration must reject end extension");
+        assert!(error.to_string().contains("source duration is unknown"));
+        assert_eq!(fs::read(store.path())?, before);
+        assert_eq!(
+            state.workspace().context("workspace missing")?.film(),
+            &film
+        );
+
+        state.apply_direct_scene_edit(DirectSceneEdit::AdjustTrim {
+            scene_id,
+            boundary: TrimBoundary::End,
+            delta_ms: -500,
+        })?;
+        assert_eq!(
+            state
+                .workspace()
+                .context("workspace missing")?
+                .film()
+                .timeline
+                .scenes[1]
+                .source,
+            SceneSource::Video {
+                start_ms: 1_000,
+                end_ms: 6_500,
+            }
+        );
         Ok(())
     }
 
