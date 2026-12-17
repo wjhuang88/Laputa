@@ -15,7 +15,9 @@ use gpui::{
     WindowOptions, div, img, prelude::*, px, rgb, size,
 };
 use laputa_app::{
-    desktop_state::{AssetCard, AssetFilter, DesktopOperation, DesktopState, DirectSceneEdit},
+    desktop_state::{
+        AssetCard, AssetFilter, DesktopOperation, DesktopState, DirectSceneEdit, TrimBoundary,
+    },
     preview_controller::PreviewController,
     preview_frame_image::{RenderedPreviewFrame, into_rendered_preview_frame},
     preview_playback::{PreviewPlaybackEvent, spawn_preview_playback},
@@ -28,7 +30,7 @@ use laputa_app::{
 use laputa_domain::{AssetId, MediaKind};
 use laputa_media::{FfprobeMediaProbe, ProjectStore};
 use laputa_render::{FfmpegPreviewDecoder, FfmpegPreviewRenderer, PreviewDecodeRequest};
-use laputa_timeline::SceneId;
+use laputa_timeline::{SceneId, SceneSource};
 
 const CANVAS: u32 = 0xf3f0e8;
 const PAPER: u32 = 0xfcfbf7;
@@ -1505,6 +1507,86 @@ impl DesktopWindow {
             .on_click(cx.listener(move |this, _, _, cx| this.edit_scene(action, cx)))
     }
 
+    fn fine_trim_controls(
+        &self,
+        scene_id: SceneId,
+        start_ms: Option<u64>,
+        end_ms: u64,
+        cx: &mut Context<Self>,
+    ) -> impl IntoElement {
+        div()
+            .flex()
+            .flex_col()
+            .gap_2()
+            .when_some(start_ms, |view, start_ms| {
+                view.child(
+                    div()
+                        .text_sm()
+                        .text_color(rgb(MUTED))
+                        .child(format!("片头位置 · {:.3} 秒", start_ms as f64 / 1_000.0)),
+                )
+                .child(
+                    div()
+                        .flex()
+                        .gap_2()
+                        .child(self.scene_edit_button(
+                            "scene-start-earlier",
+                            "− 0.5 秒",
+                            DirectSceneEdit::AdjustTrim {
+                                scene_id,
+                                boundary: TrimBoundary::Start,
+                                delta_ms: -500,
+                            },
+                            cx,
+                        ))
+                        .child(self.scene_edit_button(
+                            "scene-start-later",
+                            "+ 0.5 秒",
+                            DirectSceneEdit::AdjustTrim {
+                                scene_id,
+                                boundary: TrimBoundary::Start,
+                                delta_ms: 500,
+                            },
+                            cx,
+                        )),
+                )
+            })
+            .child(div().text_sm().text_color(rgb(MUTED)).child(format!(
+                "{} · {:.3} 秒",
+                if start_ms.is_some() {
+                    "片尾位置"
+                } else {
+                    "照片时长"
+                },
+                end_ms as f64 / 1_000.0
+            )))
+            .child(
+                div()
+                    .flex()
+                    .gap_2()
+                    .child(self.scene_edit_button(
+                        "scene-end-earlier",
+                        "− 0.5 秒",
+                        DirectSceneEdit::AdjustTrim {
+                            scene_id,
+                            boundary: TrimBoundary::End,
+                            delta_ms: -500,
+                        },
+                        cx,
+                    ))
+                    .child(self.scene_edit_button(
+                        "scene-end-later",
+                        "+ 0.5 秒",
+                        DirectSceneEdit::AdjustTrim {
+                            scene_id,
+                            boundary: TrimBoundary::End,
+                            delta_ms: 500,
+                        },
+                        cx,
+                    )),
+            )
+    }
+
     fn director_rail(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let workspace = self.state.workspace();
         let scene = workspace.map(|workspace| {
@@ -1535,7 +1617,13 @@ impl DesktopWindow {
                     .scenes
                     .iter()
                     .find(|scene| scene.id == scene_id)
-                    .map(|scene| (scene_id, scene.locked))
+                    .map(|scene| {
+                        let (start_ms, end_ms) = match &scene.source {
+                            SceneSource::Image { duration_ms } => (None, *duration_ms),
+                            SceneSource::Video { start_ms, end_ms } => (Some(*start_ms), *end_ms),
+                        };
+                        (scene_id, scene.locked, start_ms, end_ms)
+                    })
             })
         });
 
@@ -1669,7 +1757,7 @@ impl DesktopWindow {
                     .text_color(rgb(MUTED))
                     .child("✦  告诉 Laputa 你的想法…（即将开放）"),
             )
-            .when_some(active_edit, |view, (scene_id, locked)| {
+            .when_some(active_edit, |view, (scene_id, locked, start_ms, end_ms)| {
                 view.child(
                     div()
                         .flex()
@@ -1705,6 +1793,7 @@ impl DesktopWindow {
                             DirectSceneEdit::Delete(scene_id),
                             cx,
                         ))
+                        .child(self.fine_trim_controls(scene_id, start_ms, end_ms, cx))
                         .child(self.scene_edit_button(
                             "scene-lock",
                             if locked {
