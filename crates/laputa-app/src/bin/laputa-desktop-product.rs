@@ -407,8 +407,10 @@ impl DesktopWindow {
         // Reserve preparation so the render callback cannot bypass the quiet period.
         self.preview_preparing = true;
         let epoch = self.preview_epoch;
+        let delay = std::time::Duration::from_millis(300);
+        let timer = cx.background_executor().timer(delay);
         cx.spawn(async move |this, cx| {
-            gpui::Timer::after(std::time::Duration::from_millis(300)).await;
+            timer.await;
             let _ = this.update(cx, |this, cx| {
                 if this.preview_epoch != epoch {
                     return;
