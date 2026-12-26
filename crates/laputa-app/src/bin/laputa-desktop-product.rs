@@ -391,7 +391,8 @@ impl DesktopWindow {
                 let cause = error.root_cause().to_string();
                 let message = if cause.contains("ends after the source duration") {
                     "片尾不能超过原视频时长".to_owned()
-                } else if cause.contains("cannot extend video end when source duration is unknown") {
+                } else if cause.contains("cannot extend video end when source duration is unknown")
+                {
                     "无法确定原视频时长，暂时不能延长片尾".to_owned()
                 } else {
                     format!("{error:#}")
