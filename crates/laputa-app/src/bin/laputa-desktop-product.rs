@@ -381,11 +381,43 @@ impl DesktopWindow {
         match self.state.apply_direct_scene_edit(action) {
             Ok(()) => {
                 self.reset_preview();
-                self.prepare_preview(cx);
+                if matches!(action, DirectSceneEdit::AdjustTrim { .. }) {
+                    self.defer_trim_preview(cx);
+                } else {
+                    self.prepare_preview(cx);
+                }
             }
-            Err(error) => self.state.fail(format!("片段修改失败：{error}")),
+            Err(error) => {
+                let cause = error.root_cause().to_string();
+                let message = if cause.contains("ends after the source duration") {
+                    "片尾不能超过原视频时长".to_owned()
+                } else if cause.contains("cannot extend video end when source duration is unknown") {
+                    "无法确定原视频时长，暂时不能延长片尾".to_owned()
+                } else {
+                    format!("{error:#}")
+                };
+                self.state.fail(format!("片段修改失败：{message}"));
+            }
         }
         cx.notify();
+    }
+
+    fn defer_trim_preview(&mut self, cx: &mut Context<Self>) {
+        // Reserve preparation so the render callback cannot bypass the quiet period.
+        self.preview_preparing = true;
+        let epoch = self.preview_epoch;
+        cx.spawn(async move |this, cx| {
+            gpui::Timer::after(std::time::Duration::from_millis(300)).await;
+            let _ = this.update(cx, |this, cx| {
+                if this.preview_epoch != epoch {
+                    return;
+                }
+                this.preview_preparing = false;
+                this.prepare_preview(cx);
+                cx.notify();
+            });
+        })
+        .detach();
     }
 
     fn choose_project(&mut self, mode: ProjectPromptMode, cx: &mut Context<Self>) {
