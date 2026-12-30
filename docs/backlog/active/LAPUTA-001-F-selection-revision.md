@@ -2,7 +2,7 @@
 
 Parent: LAPUTA-001  
 Type: Product Story  
-Status: In Progress — F1/F2/F3a/F3b1 merged, F3b trim/language, F4 variants and manual acceptance pending  
+Status: In Progress — F1/F2/F3a/F3b1 merged, F3b2 code checkpoint, drag trim handles/language, F4 variants and manual acceptance pending  
 Dependencies: LAPUTA-001-D  
 Decision links: `docs/decisions/ADR-0003-agent-first-consumer-interaction.md`
 
@@ -20,7 +20,7 @@ F1 implements:
 
 **F2 (2026-11-07):** The bounded Talos `timeline.get` / `timeline.edit` Runtime integration was **merged in PR #32** (main `33d07aea`; exact-head push CI `42342269218` and PR CI `42342273404` success). See [F2 iteration](../../iterations/2026-11-07-talos-selection-revision.md). It supports staged single-turn natural-language **shorten** and **delete selected** operations with explicit whole-video override, model-invalid scope rejection and post-success single-commit semantics. The initial 20% shortening is a tracked UX assumption, not a full general-language semantic editor.
 
-**Remaining F3b/F4:** real submit-ready language input routed to Talos, adjustable trim controls, generated variant retry, product interaction and MA-F-01…04. Native drag code is merged as F3b1; real pointer acceptance is UNRUN. F1/F2 technical checkpoints do **not** fulfill the Given/When/Then user-facing Story acceptance; Issue #7 stays Open.
+**Remaining F3b/F4:** real submit-ready language input routed to Talos, draggable trim handles (bounded F3b2 fine trim code documented below), generated variant retry, product interaction and MA-F-01…04. Native drag code is merged as F3b1; real pointer acceptance is UNRUN. F1/F2 technical checkpoints do **not** fulfill the Given/When/Then user-facing Story acceptance; Issue #7 stays Open.
 
 ## F3a merged code checkpoint — 2026-11-14
 
@@ -33,6 +33,10 @@ The human gate for Story D (#5, MA-D-01) remains Open; no automated CI test conv
 ## F3b1 native pointer drag implementation — 2026-11-14
 
 The [F3b1 iteration](../../iterations/2026-11-14-f3b1-scene-drag-reorder.md) is a bounded implementation slice: native GPUI drag payload carries stable Scene IDs; dropping onto a Scene inserts before it, and a trailing drop target moves to the end. It reuses the F1 canonical validated persistence and F3a preview invalidation path, with deterministic reorder/rollback tests. **Status: PR #36 squash merged to main `310efecb87cdac70312907da5d99ffd55bff6344`; exact-head push CI `43555989104` and PR CI `43555991244` succeeded, as did independent post-merge main CI `43732451595`. Real-desktop pointer acceptance is UNRUN.** The click-to-select and direct-edit buttons remain available. This is not acceptance of full F3b/F4; Issue #7 stays Open, and MA-F-02 remains unaccepted without human verification.
+
+## F3b2 bounded fine-trim code checkpoint — 2026-12-14
+
+[PR #38](https://github.com/wjhuang88/Laputa/pull/38) adds 500ms non-destructive photo-duration and video start/end controls for the selected stable Scene ID, reusing canonical F1 validation/persistence and F3a preview invalidation. The [F3b2 iteration](../../iterations/2026-11-15-f3b2-fine-trim-controls.md) records exact code-head validation and later integration gates. Independent review and final merge verification remain separate; real-desktop trim preflight is UNRUN. This is not draggable trim handles, F3b language submission or Story F acceptance. Issue #7 remains Open.
 
 ## Dependency maintenance — 2026-12-03
 
