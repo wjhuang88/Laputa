@@ -2,7 +2,7 @@
 
 Parent: LAPUTA-001  
 Type: Product Story  
-Status: In Progress — F1/F2/F3a/F3b1 merged, F3b2 code checkpoint, drag trim handles/language, F4 variants and manual acceptance pending  
+Status: In Progress — F1/F2/F3a/F3b1/F3b2 merged, drag trim handles/language, F4 variants and manual acceptance pending
 Dependencies: LAPUTA-001-D  
 Decision links: `docs/decisions/ADR-0003-agent-first-consumer-interaction.md`
 
@@ -36,7 +36,7 @@ The [F3b1 iteration](../../iterations/2026-11-14-f3b1-scene-drag-reorder.md) is 
 
 ## F3b2 bounded fine-trim code checkpoint — 2026-12-14
 
-[PR #38](https://github.com/wjhuang88/Laputa/pull/38) adds 500ms non-destructive photo-duration and video start/end controls for the selected stable Scene ID, reusing canonical F1 validation/persistence and F3a preview invalidation. The [F3b2 iteration](../../iterations/2026-11-15-f3b2-fine-trim-controls.md) records exact code-head validation and later integration gates. Independent review and final merge verification remain separate; real-desktop trim preflight is UNRUN. This is not draggable trim handles, F3b language submission or Story F acceptance. Issue #7 remains Open.
+[PR #38](https://github.com/wjhuang88/Laputa/pull/38) adds 500ms non-destructive photo-duration and video start/end controls for the selected stable Scene ID, reusing canonical F1 validation/persistence and F3a preview invalidation. The [F3b2 iteration](../../iterations/2026-11-15-f3b2-fine-trim-controls.md) records exact code-head validation and later integration gates. Independent review passed and PR #38 merged as `acd80c2b` with both main checks green; real-desktop trim preflight is UNRUN. This is not draggable trim handles, F3b language submission or Story F acceptance. Issue #7 remains Open.
 
 ## Dependency maintenance — 2026-12-03
 

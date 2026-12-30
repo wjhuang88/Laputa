@@ -1,6 +1,6 @@
 # Iteration — F3b2 Bounded Fine Trim Controls
 
-Status: in progress — code validation passed; documentation/main integration, final review and human gates pending  
+Status: partial — technical delivery merged, real desktop preflight UNRUN
 Date: 2026-11-15  
 Selected: `LAPUTA-001-F` / Issue #7, **bounded F3b2 trim-only**  
 Published baseline: `main` `310efecb87cdac70312907da5d99ffd55bff6344` (F3b1 drag implementation merged by PR #36, independent main CI #43732451595 SUCCESS)
@@ -43,3 +43,13 @@ Use the canonical non-private two-scene fixture from `docs/acceptance/MANUAL-ACC
 ### 2026-12-14 evidence and documentation integration
 
 Code head `304513f00cb2d1e7734c3a97582ad1d901c4f1ee` passed push [48996549495](https://github.com/wjhuang88/Laputa/actions/runs/48996549495), PR [48996555578](https://github.com/wjhuang88/Laputa/actions/runs/48996555578), macOS/Windows generation-state portability [48996549519](https://github.com/wjhuang88/Laputa/actions/runs/48996549519) (both jobs), and synthetic six-scene product visual regression [48996555574](https://github.com/wjhuang88/Laputa/actions/runs/48996555574). Both CI validation jobs passed FFmpeg fixture and workspace validation. The visual run exercised the product window, not a human trim gesture. Main `beef2b13ca03ca8eebc09aee951e27f417bc487f` contains F3b1 documentation-only checkpoint PR #37; this integration preserves its changes while adding bilingual usage and Story/Epic/index progress. Production blobs are unchanged from the tested code head. Fresh integration-head CI, independent technical review and post-merge validation remain required. Real desktop preflight UNRUN; MA-D-VIS-01 FAIL and MA-D-01 pending unchanged. No Story acceptance or closure claimed.
+
+### 2026-12-30 — F3b2 technical delivery
+
+PR #38 was squash merged as `acd80c2b8814461b6629deca3f5ad8e64ad14421` after independent Agent review of `57860508ff74ef0ee06aae47bee765c0a7ce14dd`. Copilot reported unknown-duration extensions, excessive rendering and hidden error causes. All three threads are resolved. The independent Agent verified the final changes. No further Copilot verdict was available at merge.
+
+Each successful step persists immediately. A 300 ms pause triggers preview rendering for the latest epoch. An already running FFmpeg process may finish, but its obsolete result cannot replace the latest preview. The two source-limit messages depend on matching validation text.
+
+- Head checks passed — [push](https://github.com/wjhuang88/Laputa/actions/runs/51913477369), [PR](https://github.com/wjhuang88/Laputa/actions/runs/51913482590), [visual regression](https://github.com/wjhuang88/Laputa/actions/runs/51913482531). Tests covered unknown duration, locked and invalid ranges, persistence and unchanged originals.
+- Merge checks passed — [main CI](https://github.com/wjhuang88/Laputa/actions/runs/52667871613) and [product visual regression](https://github.com/wjhuang88/Laputa/actions/runs/52667871543).
+- The visual fixture does not measure render counts or verify desktop gestures. Run the [manual preflight](../acceptance/MANUAL-ACCEPTANCE.md) separately. Story F remains open.
